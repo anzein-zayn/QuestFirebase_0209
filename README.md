@@ -28,13 +28,12 @@ MVVM dengan lapisan repository:
 ```
 app/src/main/java/com/example/petemuan14/
 ├── MainActivity.kt            # entry point + setup Compose
-├── AplikasiSiswa.kt           # Application, menyimpan container dependency
 ├── modeldata/Siswa.kt         # model data + UI state
 ├── repositori/
-│   ├── RepositorySiswa.kt     # akses Firestore (get, post, update, delete)
-│   └── ContainerApp.kt        # dependency container sederhana
-├── view/viewmodel/           # Home, Entry, Edit, Detail, Penyedia viewmodel
-├── view/route/               # layar Compose: Home, Entry, Detail, Edit + app bar
+│   ├── RepositorySiswa.kt     # akses Firestore: getDataSiswa, postDataSiswa, getSatuSiswa, editSatuSiswa, hapusSatuSiswa
+│   └── ContainerApp.kt        # AplikasiDataSiswa + dependency container sederhana
+├── view/viewmodel/           # Home, Entry, Edit, Detail (SavedStateHandle), PenyediaViewModel.Factory
+├── view/route/               # HomeScreen, EntrySiswaScreen, DetailSiswaScreen, EditSiswaScreen + app bar
 ├── view/controllNavigasi/    # peta navigasi antar layar
 └── ui/theme/                 # warna, tipografi, tema Material 3
 ```
@@ -123,4 +122,4 @@ Seluruh screenshot diambil langsung dari aplikasi yang berjalan di device fisik 
   }
   ```
 
-- Daftar di halaman utama dimuat sekali saat layar dibuka, jadi perubahan terbaru baru terlihat setelah layar dibuka ulang.
+- Setelah tambah/edit/hapus, aplikasi kembali ke halaman utama (route `home`) sehingga daftar otomatis dimuat ulang dari Firestore. Detail dan edit mengambil id dari `SavedStateHandle` (argumen navigasi `idSiswa`).
