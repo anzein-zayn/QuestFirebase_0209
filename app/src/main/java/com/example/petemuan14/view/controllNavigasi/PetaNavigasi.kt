@@ -31,7 +31,9 @@ fun HostNavigasi(
         composable(DestinasiHome.route) {
             HomeScreen(
                 navigateToItemEntry = { navController.navigate(DestinasiEntry.route) },
-                navigateToItemUpdate = { navController.navigate("${DestinasiDetail.route}/$it") }
+                navigateToItemUpdate = {
+                    navController.navigate("${DestinasiDetail.route}/${it}")
+                }
             )
         }
         composable(DestinasiEntry.route) {
@@ -40,21 +42,29 @@ fun HostNavigasi(
             )
         }
         composable(
-            route = DestinasiDetail.routeWithArgs,
-            arguments = listOf(navArgument(DestinasiDetail.itemIdArg) { type = NavType.LongType })
+            DestinasiDetail.routeWithArgs,
+            arguments = listOf(
+                navArgument(DestinasiDetail.itemIdArg) {
+                    type = NavType.StringType
+                }
+            )
         ) {
-            HalamanDetail(
+            DetailSiswaScreen(
                 navigateToEditItem = { navController.navigate("${DestinasiEdit.route}/$it") },
-                navigateBack = { navController.popBackStack() }
+                navigateBack = { navController.navigate(DestinasiHome.route) }
             )
         }
         composable(
-            route = DestinasiEdit.routeWithArgs,
-            arguments = listOf(navArgument(DestinasiEdit.itemIdArg) { type = NavType.LongType })
+            DestinasiEdit.routeWithArgs,
+            arguments = listOf(
+                navArgument(DestinasiEdit.itemIdArg) {
+                    type = NavType.StringType
+                }
+            )
         ) {
-            HalamanEdit(
-                navigateBack = { navController.popBackStack() },
-                onNavigateUp = { navController.popBackStack() }
+            EditSiswaScreen(
+                navigateBack = { navController.navigate(DestinasiHome.route) },
+                onNavigateUp = { navController.navigateUp() }
             )
         }
     }
